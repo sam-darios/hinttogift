@@ -5,379 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HintToGift — الكرنفال التفاعلي للهدايا</title>
   <style>
-    :root {
-      --bg: #fff7ed;
-      --card: #ffffff;
-      --ink: #1c1917;
-      --muted: #57534e;
-      --accent: #e11d48;
-      --accent-2: #f59e0b;
-      --accent-3: #0ea5e9;
-      --border: #fed7aa;
-      --pill: #ffedd5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.16), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #f59e0b 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 26px 24px;
-      box-shadow: 0 14px 34px rgba(190, 18, 60, 0.22);
-      display: grid;
-      gap: 14px;
-    }
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .badge {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(26px, 4vw, 36px);
-      letter-spacing: -0.02em;
-    }
-    .lulu-box {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      line-height: 1.6;
-      font-size: 15px;
-    }
-    .lulu-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #fff;
-      color: #be123c;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .panel {
-      margin-top: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
-    }
-    .panel-title {
-      margin: 0 0 12px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .chip {
-      border: 1.5px solid var(--border);
-      background: var(--pill);
-      color: var(--ink);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .chip:hover { transform: translateY(-1px); }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .controls {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    select, input[type="text"] {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid #d6d3d1;
-      font-size: 14px;
-      background: #fff;
-      color: var(--ink);
-    }
-    .actions {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn {
-      border: 0;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-secondary {
-      background: #f5f5f4;
-      color: var(--ink);
-      border: 1px solid #d6d3d1;
-    }
-    .grid {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      background: #ffe4e6;
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .card h3 {
-      margin: 8px 0 6px;
-      font-size: 17px;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed #e7e5e4;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .saved-btn {
-      background: transparent;
-      border: 1px solid #d6d3d1;
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .saved-btn.is-saved {
-      background: #fef3c7;
-      border-color: var(--accent-2);
-      color: #92400e;
-    }
+    :root { --bg:#fff7ed; --card:#fff; --ink:#1c1917; --muted:#57534e; --accent:#e11d48; --accent-2:#f59e0b; --border:#fed7aa; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:radial-gradient(circle at 12% 10%,rgba(245,158,11,.22),transparent 36%),radial-gradient(circle at 88% 18%,rgba(225,29,72,.18),transparent 40%),var(--bg); color:var(--ink); min-height:100vh; overflow-x:hidden; }
+    #goldCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:40; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 80px; position:relative; z-index:2; }
+    .hero { background:linear-gradient(135deg,#be123c 0%,#e11d48 52%,#f59e0b 100%); color:#fff; border-radius:26px; padding:24px; box-shadow:0 16px 34px rgba(190,18,60,.22); display:grid; gap:14px; }
+    .hero-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    h1 { margin:0; font-size:clamp(26px,4vw,36px); }
+    .controls-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .lang-switch { display:inline-flex; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:3px; }
+    .lang-btn,.sound-btn,.badge { border:0; background:transparent; color:#fff; font-family:inherit; font-size:13px; font-weight:800; padding:6px 11px; border-radius:999px; cursor:pointer; }
+    .lang-btn.active { background:#fff; color:#be123c; }
+    .sound-btn,.badge { background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); cursor:default; }
+    .sound-btn { cursor:pointer; }
+    .lulu-box { background:rgba(255,255,255,.16); border-radius:16px; padding:14px 16px; display:flex; gap:12px; align-items:center; line-height:1.6; }
+    .lulu-avatar { width:46px; height:46px; border-radius:50%; background:#fff; color:#be123c; display:grid; place-items:center; font-weight:900; font-size:20px; flex-shrink:0; }
+    .scroll-cue { margin:16px auto 0; display:flex; flex-direction:column; align-items:center; gap:4px; color:#be123c; font-weight:800; font-size:13px; text-decoration:none; width:fit-content; transition:opacity .3s ease; }
+    .scroll-cue.hidden { opacity:0; pointer-events:none; }
+    .arrow-pulse { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:#fff; border:1.5px solid var(--border); animation:pulseDown 1.4s ease-in-out infinite; }
+    @keyframes pulseDown { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+    .windows-grid { margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; perspective:1000px; }
+    .glass-window { --tint:rgba(255,255,255,.65); --edge:#fed7aa; border-radius:20px; padding:16px; background:linear-gradient(155deg,var(--tint),rgba(255,255,255,.88)); backdrop-filter:blur(10px); border:2px solid var(--edge); box-shadow:0 12px 22px rgba(28,25,23,.08),inset 0 1px 0 rgba(255,255,255,.9); transform-style:preserve-3d; transition:transform .18s ease,border-color .2s ease; cursor:pointer; text-align:start; font-family:inherit; color:var(--ink); }
+    .glass-window.active { border-color:var(--accent); box-shadow:0 16px 28px rgba(225,29,72,.2),0 0 0 3px rgba(245,158,11,.35); }
+    .win-title { margin:8px 0 4px; font-size:15px; font-weight:800; }
+    .win-desc { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+    .panel { margin-top:20px; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:20px; box-shadow:0 8px 24px rgba(28,25,23,.06); }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; align-items:end; }
+    label { display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px; }
+    .budget-row { display:flex; align-items:center; gap:10px; }
+    input[type="range"] { flex:1; accent-color:var(--accent); }
+    input[type="text"] { width:100%; padding:11px 12px; border-radius:12px; border:1px solid #d6d3d1; font-size:14px; font-family:inherit; }
+    .price-tag { display:inline-flex; align-items:baseline; gap:2px; color:var(--ink); font-weight:900; }
+    .currency-symbol { color:#0284c7; background:#e0f2fe; border-radius:6px; padding:0 5px; font-weight:900; margin-inline-start:2px; }
+    .lulu-box .currency-symbol { color:#fef08a; background:rgba(15,23,42,.35); }
+    .actions { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { border:0; border-radius:14px; padding:12px 18px; font-size:14px; font-weight:800; font-family:inherit; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-secondary { background:#f5f5f4; color:var(--ink); border:1px solid #d6d3d1; }
+    .grid { margin-top:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .card-tag { display:inline-block; font-size:12px; font-weight:800; color:var(--accent); background:#ffe4e6; padding:4px 10px; border-radius:999px; width:fit-content; }
+    .card h3 { margin:8px 0 6px; font-size:16px; }
+    .card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+    .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px dashed #e7e5e4; font-size:13px; }
+    .saved-btn { background:transparent; border:1px solid #d6d3d1; border-radius:10px; padding:6px 10px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; }
+    .saved-btn.is-saved { background:#fef3c7; border-color:var(--accent-2); color:#92400e; }
+    .pick-cta { width:100%; margin-top:8px; border:0; border-radius:11px; padding:8px 10px; font-family:inherit; font-size:12.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#e11d48,#f59e0b); cursor:pointer; }
+    .toast { position:fixed; bottom:20px; inset-inline-start:50%; transform:translateX(-50%) translateY(16px); background:#1c1917; color:#fef3c7; padding:10px 18px; border-radius:999px; font-weight:800; opacity:0; pointer-events:none; transition:.22s ease; z-index:50; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <canvas id="goldCanvas"></canvas>
   <div class="wrap">
     <section class="hero">
       <div class="hero-top">
-        <h1>HintToGift</h1>
-        <span class="badge">نسخة الكرنفال</span>
-      </div>
-      <div class="lulu-box">
-        <div class="lulu-avatar">ل</div>
-        <div id="luluMessage">
-          أهلاً بك في كرنفال الهدايا! أنا <strong>لولو</strong> — اختر فئة مثل <strong>Books</strong> أو <strong>Fun &amp; Play</strong>، أضف تلميحاً سريعاً، وسأقترح عليك أفكاراً مناسبة فوراً.
+        <div class="brand">
+          <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="46" cy="14" r="10" fill="#fff7d6" stroke="#f59e0b" stroke-width="2.2"/>
+            <rect x="42" y="11" width="8" height="7" rx="1.5" fill="#e11d48"/>
+            <path d="M46 11V18M42 14.5H50" stroke="#fff" stroke-width="1.4"/>
+            <path d="M14 56C15 44 22 39 30 39C38 39 44 44 45 56" fill="#292524"/>
+            <circle cx="30" cy="31" r="9.5" fill="#ffd6ba" stroke="#1c1917" stroke-width="2"/>
+            <path d="M21 29C22 21 38 20 39 29C35 26 26 26 21 29Z" fill="#1c1917"/>
+            <circle cx="27" cy="31.5" r="1.2" fill="#1c1917"/><circle cx="33.5" cy="31.5" r="1.2" fill="#1c1917"/>
+          </svg>
+          <div><h1>HintToGift</h1><span class="badge" id="badgeText">نسخة الكرنفال</span></div>
+        </div>
+        <div class="controls-top">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ar" type="button">العربية</button>
+            <button class="lang-btn" data-lang="fr" type="button">FR</button>
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+          </div>
+          <button class="sound-btn" id="soundToggle" type="button">🔊</button>
         </div>
       </div>
+      <div class="lulu-box"><div class="lulu-avatar" id="luluAvatar">ل</div><div id="luluMessage"></div></div>
     </section>
 
+    <a class="scroll-cue" id="scrollCue" href="#windowsGrid"><span id="scrollLabel">تتمة في الأسفل</span><span class="arrow-pulse">↓</span></a>
+    <section class="windows-grid" id="windowsGrid"></section>
+
     <section class="panel">
-      <h2 class="panel-title">اختر الفئة</h2>
-      <div class="chips" id="categoryChips"></div>
-
+      <h2 id="panelTitle" style="margin:0 0 12px;font-size:16px;font-weight:800;">حدد المبلغ المرصود والتلميح</h2>
       <div class="controls">
-        <div>
-          <label for="budgetSelect">الميزانية التقريبية</label>
-          <select id="budgetSelect">
-            <option value="all">كل الميزانيات</option>
-            <option value="low">اقتصادية (أقل من 25$)</option>
-            <option value="mid">متوسطة (25$ – 75$)</option>
-            <option value="high">مميزة (أكثر من 75$)</option>
-          </select>
-        </div>
-        <div>
-          <label for="hintInput">تلميح إضافي (اختياري)</label>
-          <input id="hintInput" type="text" placeholder="مثال: يحب السفر، قراءة ليلية، ألعاب جماعية..." />
-        </div>
+        <div><label for="budgetRange" id="budgetLabel">المبلغ المرصود للهدية</label><div class="budget-row"><input id="budgetRange" type="range" min="15" max="300" step="5" value="80"/><span id="budgetVal"></span></div></div>
+        <div><label for="hintInput" id="hintLabel">تلميح إضافي (اختياري)</label><input id="hintInput" type="text"/></div>
       </div>
-
       <div class="actions">
         <button class="btn btn-primary" id="spinBtn" type="button">اقترح لي هدية كرنفالية</button>
         <button class="btn btn-secondary" id="resetBtn" type="button">إعادة ضبط</button>
       </div>
     </section>
 
+    <h2 id="picksTitle" style="margin:24px 0 10px;font-size:17px;font-weight:900;">4 خيارات مقترحة للشراء</h2>
     <section class="grid" id="resultsGrid"></section>
   </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const GIFTS = [
-      { id: 1, cat: "Books", title: "مجموعة روايات مختارة + فاصل معدني", tier: "low", price: "20$", note: "مثالية لقارئ يحب القصص القصيرة أو الخيال." },
-      { id: 2, cat: "Books", title: "إضاءة قراءة قابلة للشحن للرقبة", tier: "mid", price: "32$", note: "عملية جداً للقراءة الليلية دون إزعاج الآخرين." },
-      { id: 3, cat: "Books", title: "اشتراك كتب صوتية أو إصدار جامع", tier: "high", price: "90$", note: "خيار فاخر لمحبي المكتبات المنزلية." },
-      { id: 4, cat: "Fun & Play", title: "لعبة لوحية جماعية للسهرات", tier: "mid", price: "40$", note: "تشعل الحماس في الجمعات العائلية والأصدقاء." },
-      { id: 5, cat: "Fun & Play", title: "مجموعة ألغاز ميكانيكية خشبية", tier: "low", price: "18$", note: "تحدٍ ممتع وسريع على المكتب." },
-      { id: 6, cat: "Fun & Play", title: "جهاز إسقاط ضوئي منزلي صغير", tier: "high", price: "130$", note: "يحوّل أي غرفة إلى سينما كرنفالية." },
-      { id: 7, cat: "Tech & Desk", title: "قاعدة شحن مغناطيسية أنيقة", tier: "mid", price: "48$", note: "تنظيم يومي عملي للمكتب أو السفر." },
-      { id: 8, cat: "Cozy & Home", title: "كوب حراري يحافظ على المشروب لساعات", tier: "low", price: "22$", note: "هدية يومية لا تخطئ هدفها." }
+    const I18N = {
+      ar:{badge:"نسخة الكرنفال",avatar:"ل",scroll:"تتمة في الأسفل",panelTitle:"حدد المبلغ المرصود والتلميح",budgetLabel:"المبلغ المرصود للهدية",hintLabel:"تلميح إضافي (اختياري)",hintPlaceholder:"مثال: يحب السفر، قراءة ليلية...",spin:"اقترح لي هدية كرنفالية",reset:"إعادة ضبط",picksTitle:"4 خيارات مقترحة للشراء",save:"حفظ",saved:"محفوظة",choose:"اختر مع برادة الذهب ✨",luluIntro:'أهلاً بك في كرنفال الهدايا! أنا <strong>لولو</strong> — اختر نافذة وحدّد الميزانية.',luluPick:(t,p,n)=>`ترشيح <strong>لولو</strong>: <strong>${t}</strong> (${p}) — ${n}`,toast:(t)=>`تم اختيار "${t}" — برادة الذهب تتناثر!`},
+      fr:{badge:"Édition Carnaval",avatar:"L",scroll:"Suite plus bas",panelTitle:"Budget et indice",budgetLabel:"Montant prévu",hintLabel:"Indice (optionnel)",hintPlaceholder:"Ex. voyage, lecture...",spin:"Suggérer un cadeau",reset:"Réinitialiser",picksTitle:"4 suggestions à acheter",save:"Sauver",saved:"Enregistré",choose:"Choisir + pluie d’or ✨",luluIntro:'Bienvenue ! Je suis <strong>Lulu</strong> — choisissez une fenêtre et un budget.',luluPick:(t,p,n)=>`Choix de <strong>Lulu</strong> : <strong>${t}</strong> (${p}) — ${n}`,toast:(t)=>`"${t}" choisi — pluie d’or !`},
+      en:{badge:"Carnival Edition",avatar:"L",scroll:"More below",panelTitle:"Budget & hint",budgetLabel:"Planned gift amount",hintLabel:"Optional hint",hintPlaceholder:"e.g. travel, reading...",spin:"Spin a carnival gift",reset:"Reset",picksTitle:"4 recommended picks",save:"Save",saved:"Saved",choose:"Pick + gold dust ✨",luluIntro:'Welcome! I’m <strong>Lulu</strong> — pick a window and budget.',luluPick:(t,p,n)=>`<strong>Lulu’s</strong> pick: <strong>${t}</strong> (${p}) — ${n}`,toast:(t)=>`Picked "${t}" — gold dust away!`}
+    };
+    const WINDOWS = [
+      {id:"jewelry",icon:"💍",tint:"rgba(251,113,133,.22)",edge:"#fb7185",ar:["الحلي والإكسسوارات","أقراط وأساور تلمع."],fr:["Bijoux & accessoires","Bracelets et éclats."],en:["Jewelry & accessories","Rings and shine."]},
+      {id:"perfumes",icon:"🌸",tint:"rgba(192,132,252,.22)",edge:"#c084fc",ar:["العطور","نفحات زهرية أو خشبية."],fr:["Parfums","Notes florales ou boisées."],en:["Perfumes","Floral or woody notes."]},
+      {id:"fashion",icon:"🧥",tint:"rgba(56,189,248,.22)",edge:"#38bdf8",ar:["الملابس","قطع أنيقة وسهلة."],fr:["Vêtements","Pièces faciles à porter."],en:["Clothing","Versatile styles."]},
+      {id:"vouchers",icon:"🎟️",tint:"rgba(250,204,21,.26)",edge:"#eab308",ar:["قسائم هدايا مدفوعة","مطاعم، سينما، ملابس."],fr:["Bons cadeaux","Restaurants, cinéma, mode."],en:["Gift vouchers","Dining, cinema, fashion."]},
+      {id:"books",icon:"📚",tint:"rgba(251,146,60,.22)",edge:"#fb923c",ar:["Books — الكتب","روايات وإضاءة قراءة."],fr:["Books — Livres","Romans et éditions."],en:["Books","Novels and sets."]},
+      {id:"fun",icon:"🎲",tint:"rgba(52,211,153,.22)",edge:"#34d399",ar:["Fun & Play","ألعاب جماعية وألغاز."],fr:["Fun & Play","Jeux de société."],en:["Fun & Play","Board games & puzzles."]},
+      {id:"tech_cozy",icon:"☕",tint:"rgba(129,140,248,.22)",edge:"#818cf8",ar:["Tech & Cozy Home","مكتب ذكي وأكواب دافئة."],fr:["Tech & Cozy Home","Bureau et douceurs."],en:["Tech & Cozy Home","Desk gear & mugs."]}
     ];
-
-    const CATEGORIES = ["All", "Books", "Fun & Play", "Tech & Desk", "Cozy & Home"];
-    const STORAGE_KEY = "hinttogift_saved_ids_v1";
-
-    let activeCat = "All";
-    let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    const chipsEl = document.getElementById("categoryChips");
-    const budgetEl = document.getElementById("budgetSelect");
-    const hintEl = document.getElementById("hintInput");
-    const gridEl = document.getElementById("resultsGrid");
-    const luluEl = document.getElementById("luluMessage");
-
-    function renderChips() {
-      chipsEl.innerHTML = CATEGORIES.map((cat) =>
-        `<button class="chip ${cat === activeCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
-      ).join("");
-      chipsEl.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          renderChips();
-          renderGifts();
-        });
-      });
-    }
-
-    function filteredGifts() {
-      const budget = budgetEl.value;
-      const hint = hintEl.value.trim().toLowerCase();
-      return GIFTS.filter((g) => {
-        const matchCat = activeCat === "All" || g.cat === activeCat;
-        const matchBudget = budget === "all" || g.tier === budget;
-        const matchHint = !hint || g.title.toLowerCase().includes(hint) || g.note.toLowerCase().includes(hint) || g.cat.toLowerCase().includes(hint);
-        return matchCat && matchBudget && matchHint;
-      });
-    }
-
-    function renderGifts(highlightId = null) {
-      const list = filteredGifts();
-      if (!list.length) {
-        gridEl.innerHTML = `<div class="card"><h3>لا توجد نتائج مطابقة</h3><p>جرّب تغيير الفئة أو الميزانية أو مسح التلميح.</p></div>`;
-        return;
-      }
-      gridEl.innerHTML = list.map((g) => {
-        const isSaved = savedIds.has(g.id);
-        const borderStyle = g.id === highlightId ? "border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,0.18);" : "";
-        return `
-          <article class="card" style="${borderStyle}">
-            <div>
-              <span class="card-tag">${g.cat}</span>
-              <h3>${g.title}</h3>
-              <p>${g.note}</p>
-            </div>
-            <div class="card-foot">
-              <span>${g.price}</span>
-              <button class="saved-btn ${isSaved ? "is-saved" : ""}" data-id="${g.id}" type="button">
-                ${isSaved ? "محفوظة" : "حفظ"}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      gridEl.querySelectorAll(".saved-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          if (savedIds.has(id)) savedIds.delete(id);
-          else savedIds.add(id);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds]));
-          renderGifts(highlightId);
-        });
-      });
-    }
-
-    document.getElementById("spinBtn").addEventListener("click", () => {
-      const list = filteredGifts();
-      if (!list.length) return;
-      const pick = list[Math.floor(Math.random() * list.length)];
-      luluEl.innerHTML = `ترشيح <strong>لولو</strong>: <strong>${pick.title}</strong> (${pick.price}) — ${pick.note}`;
-      renderGifts(pick.id);
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      activeCat = "All";
-      budgetEl.value = "all";
-      hintEl.value = "";
-      luluEl.innerHTML = `أهلاً بك في كرنفال الهدايا! أنا <strong>لولو</strong> — اختر فئة مثل <strong>Books</strong> أو <strong>Fun &amp; Play</strong> للبدء.`;
-      renderChips();
-      renderGifts();
-    });
-
-    budgetEl.addEventListener("change", () => renderGifts());
-    hintEl.addEventListener("input", () => renderGifts());
-
-    renderChips();
-    renderGifts();
+    const GIFTS = {
+      jewelry:[{id:101,r:.55,ar:["سوار مطلي بالذهب","لمسة يومية أنيقة."],fr:["Bracelet doré","Éclat quotidien."],en:["Gold-plated bracelet","Daily shine."]},{id:102,r:.4,ar:["أقراط لؤلؤ ناعمة","خفيفة للمناسبات."],fr:["Puces perles","Léger et chic."],en:["Pearl studs","Timeless studs."]},{id:103,r:.85,ar:["عقد بحرف مبدئي","هدية شخصية."],fr:["Collier initiale","Clin d’œil perso."],en:["Initial pendant","Personal keepsake."]},{id:104,r:.35,ar:["علبة سفر للحلي","تحفظ القطع مرتبة."],fr:["Boîte voyage","Rangement net."],en:["Travel jewelry box","Neat storage."]}],
+      perfumes:[{id:201,r:.8,ar:["ماء عطر 50 مل","ثبات متوازن."],fr:["Eau de parfum 50 ml","Signature douce."],en:["50ml EDP","Balanced scent."]},{id:202,r:.5,ar:["مجموعة عينات","عدة روائح للتجربة."],fr:["Coffret essais","Accords variés."],en:["Discovery set","Sample notes."]},{id:203,r:.42,ar:["معطر شعر ناعم","رائحة خفيفة."],fr:["Brume cheveux","Sillage léger."],en:["Hair mist","Soft trail."]},{id:204,r:.95,ar:["عطر خشبي مسائي","عمق دافئ."],fr:["Extrait boisé","Chaleur du soir."],en:["Woody scent","Warm depth."]}],
+      fashion:[{id:301,r:.6,ar:["وشاح محبوك","يدفئ الإطلالة."],fr:["Écharpe maille","Douceur d’hiver."],en:["Knit scarf","Cozy layer."]},{id:302,r:.4,ar:["تيشيرت قطني","قصة مريحة."],fr:["T-shirt coton","Coupe nette."],en:["Heavyweight tee","Clean cut."]},{id:303,r:.92,ar:["جاكيت خفيف","عملي بين الفصول."],fr:["Surchemise","Mi-saison."],en:["Light overshirt","Between seasons."]},{id:304,r:.25,ar:["جوارب ملونة","تفصيل مرح."],fr:["Chaussettes fun","Énergie."],en:["Playful socks","Cheerful detail."]}],
+      vouchers:[{id:401,r:.85,ar:["قسيمة عشاء","تجربة مطعم."],fr:["Bon dîner","Liberté à table."],en:["Dinner pass","Dining choice."]},{id:402,r:.45,ar:["تذكرتا سينما","أمسية لشخصين."],fr:["Duo cinéma","Soirée prête."],en:["Cinema duo","Night out."]},{id:403,r:.78,ar:["بطاقة ملابس","اختيار المقاس بحرية."],fr:["Carte mode","Zéro risque."],en:["Fashion card","Easy sizing."]},{id:404,r:.35,ar:["قسيمة فطور ومقهى","بداية صباح هادئة."],fr:["Bon café","Pause gourmande."],en:["Cafe pass","Morning treat."]}],
+      books:[{id:501,r:.35,ar:["مجموعة روايات","للقصص والخيال."],fr:["Duo romans","Lecture vive."],en:["Curated novels","Fiction pick."]},{id:502,r:.55,ar:["إضاءة قراءة للرقبة","عملية ليلاً."],fr:["Lampe cou","Pratique."],en:["Neck light","Night reads."]},{id:503,r:.9,ar:["كتب صوتية / جامع","لمحبي المكتبات."],fr:["Audio / collector","Bibliophiles."],en:["Audiobook / set","Shelf pick."]},{id:504,r:.28,ar:["دفتر قراء","للاقتباسات."],fr:["Carnet lecture","Citations."],en:["Reading journal","Quotes log."]}],
+      fun:[{id:601,r:.65,ar:["لعبة لوحية","للجمعات."],fr:["Jeu de société","Ambiance."],en:["Board game","Party fun."]},{id:602,r:.32,ar:["ألغاز خشبية","تحدٍ سريع."],fr:["Casse-têtes","Défi malin."],en:["Wooden puzzles","Brain teaser."]},{id:603,r:.98,ar:["جهاز إسقاط صغير","سينما منزلية."],fr:["Mini projecteur","Cinéma."],en:["Mini projector","Movie night."]},{id:604,r:.45,ar:["أوراق لعب فاخرة","للسفر."],fr:["Cartes collector","Voyage."],en:["Card deck","Travel fun."]}],
+      tech_cozy:[{id:701,r:.72,ar:["قاعدة شحن مغناطيسية","تنظيم أنيق."],fr:["Chargeur mag.","Bureau net."],en:["Charging dock","Tidy desk."]},{id:702,r:.36,ar:["كوب حراري","يحفظ الحرارة."],fr:["Mug isotherme","Longue durée."],en:["Thermal mug","Daily sip."]},{id:703,r:.58,ar:["مصباح مكتب","إضاءة دافئة."],fr:["Lampe bureau","Douce."],en:["Desk lamp","Cozy light."]},{id:704,r:.48,ar:["منظم كابلات","يمنع التشابك."],fr:["Organiseur","Sans nœuds."],en:["Cable pouch","Zero tangles."]}]
+    };
+    const KEY="hinttogift_saved_ids_v1";
+    let lang="ar",win="jewelry",budget=80,sound=true,hi=null,saved=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+    const fmt=(n,approx=false)=>`<span class="price-tag">${approx?"~ ":""}${n}<span class="currency-symbol">$</span></span>`;
+    const canvas=document.getElementById("goldCanvas"),ctx=canvas.getContext("2d"),parts=[];
+    const fit=()=>{canvas.width=innerWidth;canvas.height=innerHeight;}; addEventListener("resize",fit); fit();
+    function gold(x,y,n=45){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1.5+Math.random()*5.5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,sz:2.5+Math.random()*4,l:1,d:.015+Math.random()*.015,r:Math.random()*6.28,sp:(Math.random()-.5)*.25});}}
+    (function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.985;p.r+=p.sp;p.l-=p.d;if(p.l<=0){parts.splice(i,1);continue;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=p.l;ctx.fillStyle=i%2?"#f59e0b":"#fde047";ctx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz*.65);ctx.restore();}requestAnimationFrame(loop);})();
+    let actx=null;
+    function chime(){if(!sound)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();const t=actx.currentTime;[523.25,783.99,1046.5].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,t+i*.04);g.gain.setValueAtTime(.0001,t+i*.04);g.gain.exponentialRampToValueAtTime(.045,t+i*.04+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.04+.32);o.connect(g);g.connect(actx.destination);o.start(t+i*.04);o.stop(t+i*.04+.35);});}
+    const toastEl=document.getElementById("toast");
+    const showToast=(m)=>{toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>toastEl.classList.remove("show"),2000);};
+    function renderWins(){const grid=document.getElementById("windowsGrid");grid.innerHTML="";WINDOWS.forEach(w=>{const[t,d]=w[lang];const b=document.createElement("button");b.type="button";b.className=`glass-window ${w.id===win?"active":""}`;b.style.setProperty("--tint",w.tint);b.style.setProperty("--edge",w.edge);b.innerHTML=`<div style="font-size:24px">${w.icon}</div><div class="win-title">${t}</div><p class="win-desc">${d}</p>`;b.onmousemove=(e)=>{const r=b.getBoundingClientRect();b.style.transform=`rotateX(${(((e.clientY-r.top)/r.height-.5)*-12).toFixed(1)}deg) rotateY(${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}deg) translateY(-3px)`;};b.onmouseleave=()=>b.style.transform="";b.onclick=(e)=>{win=w.id;hi=null;gold(e.clientX,e.clientY,35);chime();renderWins();renderGifts();};grid.appendChild(b);});}
+    function renderGifts(){const t=I18N[lang],wObj=WINDOWS.find(x=>x.id===win)||WINDOWS[0],q=document.getElementById("hintInput").value.trim().toLowerCase();let list=(GIFTS[win]||[]).slice(0,4);if(q){const f=list.filter(g=>g[lang][0].toLowerCase().includes(q)||g[lang][1].toLowerCase().includes(q));if(f.length)list=f;}document.getElementById("resultsGrid").innerHTML=list.map(g=>{const[ti,no]=g[lang],pr=Math.max(8,Math.round(budget*g.r)),isS=saved.has(g.id),bd=g.id===hi?"border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.2);":"";return `<article class="card" style="${bd}"><div><span class="card-tag">${wObj[lang][0]}</span><h3>${ti}</h3><p>${no}</p></div><div><div class="card-foot">${fmt(pr,true)}<button class="saved-btn ${isS?"is-saved":""}" data-id="${g.id}" type="button">${isS?t.saved:t.save}</button></div><button class="pick-cta" data-title="${ti.replace(/"/g,"&quot;")}" type="button">${t.choose}</button></div></article>`;}).join("");document.querySelectorAll(".saved-btn").forEach(b=>b.onclick=()=>{const id=+b.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem(KEY,JSON.stringify([...saved]));renderGifts();});document.querySelectorAll(".pick-cta").forEach(b=>b.onclick=(e)=>{gold(e.clientX,e.clientY,70);chime();showToast(t.toast(b.dataset.title));});}
+    function applyLang(){const t=I18N[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";["badgeText","scrollLabel","panelTitle","budgetLabel","hintLabel","spinBtn","resetBtn","picksTitle"].forEach(id=>document.getElementById(id).textContent=t[id==="badgeText"?"badge":id==="scrollLabel"?"scroll":id==="spinBtn"?"spin":id==="resetBtn"?"reset":id]);document.getElementById("luluAvatar").textContent=t.avatar;document.getElementById("hintInput").placeholder=t.hintPlaceholder;document.getElementById("soundToggle").textContent=sound?"🔊":"🔇";document.getElementById("budgetVal").innerHTML=fmt(budget);document.getElementById("luluMessage").innerHTML=t.luluIntro;document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));renderWins();renderGifts();}
+    document.querySelectorAll(".lang-btn").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();});
+    document.getElementById("soundToggle").onclick=()=>{sound=!sound;document.getElementById("soundToggle").textContent=sound?"🔊":"🔇";if(sound)chime();};
+    document.getElementById("budgetRange").oninput=(e)=>{budget=+e.target.value;document.getElementById("budgetVal").innerHTML=fmt(budget);renderGifts();};
+    document.getElementById("hintInput").oninput=renderGifts;
+    document.getElementById("spinBtn").onclick=(e)=>{const list=GIFTS[win]||[];if(!list.length)return;const g=list[Math.floor(Math.random()*list.length)];hi=g.id;document.getElementById("luluMessage").innerHTML=I18N[lang].luluPick(g[lang][0],fmt(Math.max(8,Math.round(budget*g.r)),true),g[lang][1]);gold(e.clientX,e.clientY,65);chime();renderGifts();};
+    document.getElementById("resetBtn").onclick=()=>{win="jewelry";budget=80;document.getElementById("budgetRange").value=80;document.getElementById("hintInput").value="";hi=null;applyLang();};
+    addEventListener("scroll",()=>document.getElementById("scrollCue").classList.toggle("hidden",scrollY>110),{passive:true});
+    applyLang();
   </script>
 </body>
 </html>
