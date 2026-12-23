@@ -1,1 +1,384 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HintToGift — الكرنفال التفاعلي للهدايا</title>
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --accent-3: #0ea5e9;
+      --border: #fed7aa;
+      --pill: #ffedd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #f59e0b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: 0 14px 34px rgba(190, 18, 60, 0.22);
+      display: grid;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 36px);
+      letter-spacing: -0.02em;
+    }
+    .lulu-box {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .lulu-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      color: #be123c;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .panel {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+    }
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--pill);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .chip:hover { transform: translateY(-1px); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .controls {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #d6d3d1;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #f5f5f4;
+      color: var(--ink);
+      border: 1px solid #d6d3d1;
+    }
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: #ffe4e6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .card h3 {
+      margin: 8px 0 6px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #e7e5e4;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .saved-btn {
+      background: transparent;
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .saved-btn.is-saved {
+      background: #fef3c7;
+      border-color: var(--accent-2);
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <h1>HintToGift</h1>
+        <span class="badge">نسخة الكرنفال</span>
+      </div>
+      <div class="lulu-box">
+        <div class="lulu-avatar">ل</div>
+        <div id="luluMessage">
+          أهلاً بك في كرنفال الهدايا! أنا <strong>لولو</strong> — اختر فئة مثل <strong>Books</strong> أو <strong>Fun &amp; Play</strong>، أضف تلميحاً سريعاً، وسأقترح عليك أفكاراً مناسبة فوراً.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">اختر الفئة</h2>
+      <div class="chips" id="categoryChips"></div>
+
+      <div class="controls">
+        <div>
+          <label for="budgetSelect">الميزانية التقريبية</label>
+          <select id="budgetSelect">
+            <option value="all">كل الميزانيات</option>
+            <option value="low">اقتصادية (أقل من 25$)</option>
+            <option value="mid">متوسطة (25$ – 75$)</option>
+            <option value="high">مميزة (أكثر من 75$)</option>
+          </select>
+        </div>
+        <div>
+          <label for="hintInput">تلميح إضافي (اختياري)</label>
+          <input id="hintInput" type="text" placeholder="مثال: يحب السفر، قراءة ليلية، ألعاب جماعية..." />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="spinBtn" type="button">اقترح لي هدية كرنفالية</button>
+        <button class="btn btn-secondary" id="resetBtn" type="button">إعادة ضبط</button>
+      </div>
+    </section>
+
+    <section class="grid" id="resultsGrid"></section>
+  </div>
+
+  <script>
+    const GIFTS = [
+      { id: 1, cat: "Books", title: "مجموعة روايات مختارة + فاصل معدني", tier: "low", price: "20$", note: "مثالية لقارئ يحب القصص القصيرة أو الخيال." },
+      { id: 2, cat: "Books", title: "إضاءة قراءة قابلة للشحن للرقبة", tier: "mid", price: "32$", note: "عملية جداً للقراءة الليلية دون إزعاج الآخرين." },
+      { id: 3, cat: "Books", title: "اشتراك كتب صوتية أو إصدار جامع", tier: "high", price: "90$", note: "خيار فاخر لمحبي المكتبات المنزلية." },
+      { id: 4, cat: "Fun & Play", title: "لعبة لوحية جماعية للسهرات", tier: "mid", price: "40$", note: "تشعل الحماس في الجمعات العائلية والأصدقاء." },
+      { id: 5, cat: "Fun & Play", title: "مجموعة ألغاز ميكانيكية خشبية", tier: "low", price: "18$", note: "تحدٍ ممتع وسريع على المكتب." },
+      { id: 6, cat: "Fun & Play", title: "جهاز إسقاط ضوئي منزلي صغير", tier: "high", price: "130$", note: "يحوّل أي غرفة إلى سينما كرنفالية." },
+      { id: 7, cat: "Tech & Desk", title: "قاعدة شحن مغناطيسية أنيقة", tier: "mid", price: "48$", note: "تنظيم يومي عملي للمكتب أو السفر." },
+      { id: 8, cat: "Cozy & Home", title: "كوب حراري يحافظ على المشروب لساعات", tier: "low", price: "22$", note: "هدية يومية لا تخطئ هدفها." }
+    ];
+
+    const CATEGORIES = ["All", "Books", "Fun & Play", "Tech & Desk", "Cozy & Home"];
+    const STORAGE_KEY = "hinttogift_saved_ids_v1";
+
+    let activeCat = "All";
+    let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const chipsEl = document.getElementById("categoryChips");
+    const budgetEl = document.getElementById("budgetSelect");
+    const hintEl = document.getElementById("hintInput");
+    const gridEl = document.getElementById("resultsGrid");
+    const luluEl = document.getElementById("luluMessage");
+
+    function renderChips() {
+      chipsEl.innerHTML = CATEGORIES.map((cat) =>
+        `<button class="chip ${cat === activeCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>`
+      ).join("");
+      chipsEl.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderChips();
+          renderGifts();
+        });
+      });
+    }
+
+    function filteredGifts() {
+      const budget = budgetEl.value;
+      const hint = hintEl.value.trim().toLowerCase();
+      return GIFTS.filter((g) => {
+        const matchCat = activeCat === "All" || g.cat === activeCat;
+        const matchBudget = budget === "all" || g.tier === budget;
+        const matchHint = !hint || g.title.toLowerCase().includes(hint) || g.note.toLowerCase().includes(hint) || g.cat.toLowerCase().includes(hint);
+        return matchCat && matchBudget && matchHint;
+      });
+    }
+
+    function renderGifts(highlightId = null) {
+      const list = filteredGifts();
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="card"><h3>لا توجد نتائج مطابقة</h3><p>جرّب تغيير الفئة أو الميزانية أو مسح التلميح.</p></div>`;
+        return;
+      }
+      gridEl.innerHTML = list.map((g) => {
+        const isSaved = savedIds.has(g.id);
+        const borderStyle = g.id === highlightId ? "border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,0.18);" : "";
+        return `
+          <article class="card" style="${borderStyle}">
+            <div>
+              <span class="card-tag">${g.cat}</span>
+              <h3>${g.title}</h3>
+              <p>${g.note}</p>
+            </div>
+            <div class="card-foot">
+              <span>${g.price}</span>
+              <button class="saved-btn ${isSaved ? "is-saved" : ""}" data-id="${g.id}" type="button">
+                ${isSaved ? "محفوظة" : "حفظ"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".saved-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          if (savedIds.has(id)) savedIds.delete(id);
+          else savedIds.add(id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds]));
+          renderGifts(highlightId);
+        });
+      });
+    }
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      const list = filteredGifts();
+      if (!list.length) return;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      luluEl.innerHTML = `ترشيح <strong>لولو</strong>: <strong>${pick.title}</strong> (${pick.price}) — ${pick.note}`;
+      renderGifts(pick.id);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      activeCat = "All";
+      budgetEl.value = "all";
+      hintEl.value = "";
+      luluEl.innerHTML = `أهلاً بك في كرنفال الهدايا! أنا <strong>لولو</strong> — اختر فئة مثل <strong>Books</strong> أو <strong>Fun &amp; Play</strong> للبدء.`;
+      renderChips();
+      renderGifts();
+    });
+
+    budgetEl.addEventListener("change", () => renderGifts());
+    hintEl.addEventListener("input", () => renderGifts());
+
+    renderChips();
+    renderGifts();
+  </script>
+</body>
+</html>
